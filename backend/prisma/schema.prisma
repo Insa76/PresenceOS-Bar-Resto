@@ -1,0 +1,572 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String?  @unique
+  phone     String?
+  role      Role     @default(STAFF)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  venues    Venue[]  @relation("VenueUsers")
+}
+
+model Venue {
+  id               String             @id @default(uuid())
+  name             String             @unique
+  description      String?
+  timezone         String             @default("America/Argentina/Buenos_Aires")
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  alerts           Alert[]
+  alertRules       AlertRule[]
+  menus            Menu[]
+  notifications    Notification[]
+  offers           Offer[]
+  promoExperiments PromoExperiment[]
+  rules            RuleConfig[]
+  ruleLogs         RuleExecutionLog[]
+  alertMutes       VenueAlertMute[]
+  webhooks         VenueWebhook[]
+  zones            Zone[]
+  users            User[]             @relation("VenueUsers")
+}
+
+model Zone {
+  id          String           @id @default(uuid())
+  name        String
+  venueId     String
+  createdAt   DateTime         @default(now())
+  status      TableStatus      @default(FREE)
+  statusAt    DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  orders      Order[]
+  sessions    Session[]
+  statusLogs  TableStatusLog[]
+  touchpoints Touchpoint[]
+  venue       Venue            @relation(fields: [venueId], references: [id])
+
+  @@index([venueId])
+  @@index([status])
+}
+
+model Touchpoint {
+  id        String         @id @default(uuid())
+  code      String         @unique
+  type      TouchpointType
+  zoneId    String
+  createdAt DateTime       @default(now())
+  sessions  Session[]
+  zone      Zone           @relation(fields: [zoneId], references: [id])
+}
+
+model Session {
+  id                String               @id @default(uuid())
+  deviceId          String
+  anonymousId       String?
+  status            SessionStatus        @default(ACTIVE)
+  zoneId            String
+  touchpointId      String?
+  startedAt         DateTime             @default(now())
+  endedAt           DateTime?
+  isReturning       Boolean              @default(false)
+  previousSessionId String?
+  shownActions      ContextActionShown[]
+  guests            Guest[]
+  interactions      Interaction[]
+  orders            Order[]
+  recommendations   Recommendation[]
+  events            ExperienceEvent[]
+  touchpoint        Touchpoint?          @relation(fields: [touchpointId], references: [id])
+  zone              Zone                 @relation(fields: [zoneId], references: [id])
+  tasteProfile      TasteProfile?
+
+  @@index([zoneId])
+}
+
+model Interaction {
+  id           String          @id @default(uuid())
+  type         InteractionType
+  sessionId    String
+  createdAt    DateTime        @default(now()) @db.Timestamptz(6)
+  metadata     Json?
+  touchpointId String?
+  zoneId       String?
+  session      Session         @relation(fields: [sessionId], references: [id])
+}
+
+model Offer {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  active      Boolean  @default(true)
+  venueId     String
+  createdAt   DateTime @default(now())
+  venue       Venue    @relation(fields: [venueId], references: [id])
+}
+
+model ContextActionShown {
+  id        String   @id @default(uuid())
+  sessionId String
+  action    String
+  priority  Int
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  session   Session  @relation(fields: [sessionId], references: [id])
+
+  @@unique([sessionId, action])
+}
+
+model Alert {
+  id          String     @id @default(uuid())
+  level       AlertLevel
+  title       String
+  description String
+  context     Json?
+  createdAt   DateTime   @default(now())
+  venueId     String?
+  venue       Venue?     @relation(fields: [venueId], references: [id])
+
+  @@index([level])
+}
+
+model VenueWebhook {
+  id        String      @id @default(uuid())
+  venueId   String
+  type      WebhookType
+  url       String
+  enabled   Boolean     @default(true)
+  createdAt DateTime    @default(now())
+  venue     Venue       @relation(fields: [venueId], references: [id])
+
+  @@index([venueId])
+}
+
+model VenueAlertMute {
+  id        String         @id @default(uuid())
+  venueId   String
+  startTime String
+  endTime   String
+  days      Int[]
+  enabled   Boolean        @default(true)
+  createdAt DateTime       @default(now())
+  ruleKey   String?
+  logs      AlertMuteLog[]
+  venue     Venue          @relation(fields: [venueId], references: [id])
+
+  @@index([venueId])
+}
+
+model AlertRule {
+  id          String     @id @default(uuid())
+  venueId     String?
+  enabled     Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  description String
+  key         String
+  level       AlertLevel
+  threshold   Float?
+  title       String
+  windowMin   Int?
+  venue       Venue?     @relation(fields: [venueId], references: [id])
+
+  @@unique([venueId, key])
+}
+
+model AlertMuteLog {
+  id          String          @id @default(uuid())
+  muteId      String
+  action      AlertMuteAction
+  performedBy String?
+  reason      String?
+  createdAt   DateTime        @default(now())
+  mute        VenueAlertMute  @relation(fields: [muteId], references: [id])
+
+  @@index([muteId])
+}
+
+model TableStatusLog {
+  id        String         @id @default(uuid())
+  zoneId    String
+  from      TableStatus
+  to        TableStatus
+  actorType TableActorType
+  actorId   String?
+  reason    String?
+  createdAt DateTime       @default(now())
+  zone      Zone           @relation(fields: [zoneId], references: [id])
+
+  @@index([zoneId])
+  @@index([createdAt])
+}
+
+model StaffAction {
+  id          String          @id @default(uuid())
+  venueId     String
+  zoneId      String?
+  action      StaffActionType
+  metadata    Json?
+  performedBy String
+  createdAt   DateTime        @default(now())
+
+  @@index([venueId])
+  @@index([zoneId])
+}
+
+model Menu {
+  id              String           @id @default(uuid())
+  venueId         String
+  name            String
+  isActive        Boolean          @default(true)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  venue           Venue            @relation(fields: [venueId], references: [id])
+  categories      MenuCategory[]
+  recommendations Recommendation[]
+}
+
+model MenuCategory {
+  id        String     @id @default(uuid())
+  menuId    String
+  name      String
+  order     Int
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  menu      Menu       @relation(fields: [menuId], references: [id])
+  items     MenuItem[]
+
+  @@unique([menuId, order])
+}
+
+model MenuItem {
+  id               String            @id @default(uuid())
+  categoryId       String
+  name             String
+  description      String?
+  price            Decimal
+  imageUrl         String?
+  isAvailable      Boolean           @default(true)
+  isFeatured       Boolean           @default(false)
+  featuredByRule   Boolean           @default(false)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  type             MenuItemType
+  promoLabel       String?
+  promoType        PromoType?
+  isActive         Boolean           @default(true)
+  promoCTA         Json?
+  category         MenuCategory      @relation(fields: [categoryId], references: [id])
+  tags             MenuItemTag[]
+  promoExperiments PromoExperiment[]
+  recommendations  Recommendation[]
+}
+
+model MenuItemTag {
+  id     String   @id @default(uuid())
+  itemId String
+  tag    String
+  item   MenuItem @relation(fields: [itemId], references: [id])
+
+  @@unique([itemId, tag])
+}
+
+model RuleConfig {
+  id                 String           @id @default(uuid())
+  venueId            String
+  type               RuleType
+  isEnabled          Boolean          @default(true)
+  featureThreshold   Int
+  unfeatureThreshold Int
+  updatedBy          String?
+  updatedAt          DateTime         @updatedAt
+  createdAt          DateTime         @default(now())
+  venue              Venue            @relation(fields: [venueId], references: [id])
+  timeWindows        RuleTimeWindow[]
+
+  @@unique([venueId, type])
+}
+
+model RuleExecutionLog {
+  id          String   @id @default(uuid())
+  venueId     String
+  ruleType    RuleType
+  executedAt  DateTime @default(now())
+  activated   Int      @default(0)
+  deactivated Int      @default(0)
+  details     Json?
+  venue       Venue    @relation(fields: [venueId], references: [id])
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  venueId   String
+  type      NotificationType
+  title     String
+  message   String
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+  venue     Venue            @relation(fields: [venueId], references: [id])
+}
+
+model RuleTimeWindow {
+  id                 String         @id @default(uuid())
+  ruleId             String
+  startHour          Int
+  endHour            Int
+  featureThreshold   Int
+  unfeatureThreshold Int
+  isEnabled          Boolean        @default(true)
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+  appliesToTypes     MenuItemType[]
+  rule               RuleConfig     @relation(fields: [ruleId], references: [id])
+}
+
+model PromoExperiment {
+  id        String         @id @default(uuid())
+  venueId   String
+  itemId    String
+  isActive  Boolean        @default(true)
+  createdAt DateTime       @default(now())
+  endedAt   DateTime?
+  item      MenuItem       @relation(fields: [itemId], references: [id])
+  venue     Venue          @relation(fields: [venueId], references: [id])
+  variants  PromoVariant[]
+}
+
+model PromoVariant {
+  id           String          @id @default(uuid())
+  experimentId String
+  promoType    PromoType
+  promoLabel   String
+  weight       Int             @default(50)
+  experiment   PromoExperiment @relation(fields: [experimentId], references: [id])
+}
+
+model TasteProfile {
+  id        String   @id @default(cuid())
+  sessionId String   @unique
+  fresh     Int      @default(0)
+  sweet     Int      @default(0)
+  citrus    Int      @default(0)
+  bitter    Int      @default(0)
+  strong    Int      @default(0)
+  herbal    Int      @default(0)
+  fruity    Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  session   Session  @relation(fields: [sessionId], references: [id])
+}
+
+model Recommendation {
+  id         String   @id @default(cuid())
+  sessionId  String
+  menuItemId String
+  score      Float
+  reason     String?
+  selected   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  menuId     String?
+  menu       Menu?    @relation(fields: [menuId], references: [id])
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id])
+  session    Session  @relation(fields: [sessionId], references: [id])
+
+  @@index([sessionId])
+  @@index([menuItemId])
+}
+
+model Order {
+  id                String           @id @default(uuid())
+  venueId           String
+  zoneId            String?
+  sessionId         String?
+  status            OrderStatus      @default(NEW)
+  total             Decimal          @default(0)
+  notes             String?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+  promotionDiscount Int?
+  promotionName     String?
+  guestId           String?
+  guest             Guest?           @relation(fields: [guestId], references: [id])
+  session           Session?         @relation(fields: [sessionId], references: [id])
+  zone              Zone?            @relation(fields: [zoneId], references: [id])
+  items             OrderItem[]
+  logs              OrderStatusLog[]
+
+  @@index([status])
+  @@index([venueId])
+}
+
+model OrderItem {
+  id         String  @id @default(uuid())
+  orderId    String
+  menuItemId String?
+  name       String
+  quantity   Int
+  unitPrice  Decimal
+  subtotal   Decimal
+  order      Order   @relation(fields: [orderId], references: [id])
+
+  @@index([orderId])
+}
+
+model OrderStatusLog {
+  id          String      @id @default(uuid())
+  orderId     String
+  fromStatus  OrderStatus
+  toStatus    OrderStatus
+  performedBy String?
+  createdAt   DateTime    @default(now())
+  order       Order       @relation(fields: [orderId], references: [id])
+
+  @@index([orderId])
+}
+
+model Guest {
+  id        String   @id @default(uuid())
+  sessionId String
+  name      String
+  phone     String?
+  email     String?
+  createdAt DateTime @default(now())
+  session   Session  @relation(fields: [sessionId], references: [id])
+  orders    Order[]
+}
+
+model ExperienceEvent {
+
+  id String @id @default(uuid())
+
+  sessionId String
+
+  type String
+
+  title String
+
+  description String?
+
+  metadata Json?
+
+  createdAt DateTime @default(now())
+
+  session Session  @relation(fields:[sessionId], references:[id])
+
+  @@index([sessionId])
+
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  STAFF
+  MANAGER
+}
+
+enum TouchpointType {
+  NFC
+  QR
+  BEACON
+  KIOSK
+}
+
+enum SessionStatus {
+  ACTIVE
+  ENDED
+}
+
+enum InteractionType {
+  VIEW_MENU
+  SELECT_ITEM
+  CALL_WAITER
+  REQUEST_BILL
+  CUSTOM
+  PAYMENT_DONE
+  CLICK_PROMO
+  VIEW_PROMO_ITEM
+  PROMO_IMPRESSION
+  TASTE_PROFILE_STARTED
+  TASTE_PROFILE_COMPLETED
+  COCKTAIL_RECOMMENDED
+  COCKTAIL_SELECTED
+  COCKTAIL_DISMISSED
+  SECOND_ROUND_SUGGESTED
+}
+
+enum AlertLevel {
+  INFO
+  WARNING
+  CRITICAL
+}
+
+enum AlertRuleType {
+  LOW_CONVERSION
+  TREND_DROP
+  INACTIVE_ZONE
+}
+
+enum AlertMuteAction {
+  MUTE
+  UNMUTE
+}
+
+enum TableStatus {
+  FREE
+  OCCUPIED
+  REQUESTED_BILL
+  PAYMENT_PENDING
+  PAID_UNCONFIRMED
+  READY_TO_CLEAR
+}
+
+enum TableActorType {
+  SYSTEM
+  STAFF
+  ADMIN
+}
+
+enum StaffActionType {
+  CONFIRM_PAYMENT
+  MARK_READY
+  FORCE_FREE
+}
+
+enum OrderStatus {
+  NEW
+  ACCEPTED
+  PREPARING
+  READY
+  DELIVERED
+  CANCELLED
+}
+
+enum RuleType {
+  AUTO_FEATURE_ITEM
+}
+
+enum NotificationType {
+  RULE_ACTION
+}
+
+enum MenuItemType {
+  DRINK
+  FOOD
+}
+
+enum PromoType {
+  HAPPY_HOUR
+  TRENDING
+  RECOMMENDED
+}
+
+enum WebhookType {
+  SLACK
+  GENERIC
+}
