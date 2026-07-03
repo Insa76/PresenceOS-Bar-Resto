@@ -31,7 +31,7 @@ export default function ManagerAnalytics() {
     if (!venueId) return;
 
     fetch(
-      `http://localhost:3000/analytics/menu/${venueId}?limit=10`
+      `http://localhost:3005/analytics/menu/${venueId}?limit=10`
     )
       .then((res) => res.json())
       .then((data: AnalyticsResponse) => {
@@ -50,7 +50,7 @@ export default function ManagerAnalytics() {
     isFeatured: boolean
   ) => {
     await fetch(
-      `http://localhost:3000/admin/menu/item/${itemId}/featured`,
+      `http://localhost:3005/admin/menu/item/${itemId}/featured`,
       {
         method: "POST",
         headers: {

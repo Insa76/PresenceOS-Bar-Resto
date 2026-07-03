@@ -4,7 +4,6 @@ import {
 
 import {
   Bot,
-  ArrowUpRight,
 } from "lucide-react";
 
 export default function PresenceCopilot() {

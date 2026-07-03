@@ -1,6 +1,4 @@
 import { io } from "socket.io-client";
+import { API_URL } from "../config/api";
 
-export const socket =
-  io(
-    "http://localhost:3005"
-  );
+export const socket = io(API_URL);

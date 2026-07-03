@@ -28,7 +28,7 @@ export default function MutedAlertsPage() {
     queryKey: ["muted-alerts"],
     queryFn: async () => {
       const res = await fetch(
-        "http://localhost:3000/alerts/muted/all"
+        "http://localhost:3005/alerts/muted/all"
       );
       if (!res.ok) {
         throw new Error("Error fetching muted alerts");
@@ -44,7 +44,7 @@ export default function MutedAlertsPage() {
   const disableMutation = useMutation({
     mutationFn: async (id: string) => {
       const res = await fetch(
-        `http://localhost:3000/alerts/muted/${id}/disable`,
+        `http://localhost:3005/alerts/muted/${id}/disable`,
         { method: "POST" }
       );
       if (!res.ok) {
@@ -64,7 +64,7 @@ export default function MutedAlertsPage() {
   const enableMutation = useMutation({
     mutationFn: async (id: string) => {
       const res = await fetch(
-        `http://localhost:3000/alerts/muted/${id}/enable`,
+        `http://localhost:3005/alerts/muted/${id}/enable`,
         { method: "POST" }
       );
       if (!res.ok) {
