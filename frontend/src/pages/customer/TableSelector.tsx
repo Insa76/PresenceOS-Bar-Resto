@@ -15,6 +15,8 @@ import {
   contextService,
 } from "../../services/contextService";
 
+import { API_URL } from "../../config/api";
+
 export default function TableSelector() {
 
   const navigate =
@@ -68,11 +70,11 @@ export default function TableSelector() {
   try {
 
     await fetch(
-      "http://localhost:3005/zones/release-all",
-      {
-        method: "POST",
-      }
-    );
+  `${API_URL}/zones/release-all`,
+  {
+    method: "POST",
+  }
+);
 
     // Limpiar contexto local
     contextService.clear();

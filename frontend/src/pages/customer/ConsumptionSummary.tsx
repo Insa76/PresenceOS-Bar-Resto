@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { API_URL } from "../../config/api";
 
 type ConsumptionItem = {
   id: string;
@@ -101,7 +102,7 @@ export default function ConsumptionSummary() {
             const sessionId = localStorage.getItem("presenceos_session");
             if (!sessionId) return;
 
-            await fetch("http://localhost:3005/interaction", {
+            await fetch(`${API_URL}/interaction`, {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",

@@ -9,6 +9,8 @@ import {
   BadgePercent,
 } from "lucide-react";
 
+import { API_URL } from "../../config/api";
+
 export default function CampaignTemplatesPanel() {
 
   const [templates, setTemplates] =
@@ -20,7 +22,7 @@ export default function CampaignTemplatesPanel() {
 
       const response =
         await fetch(
-          "http://localhost:3005/campaign-templates"
+          `${API_URL}/campaign-templates`
         );
 
       const data =
@@ -43,7 +45,7 @@ export default function CampaignTemplatesPanel() {
     try {
 
       await fetch(
-        "http://localhost:3005/promotions",
+        `${API_URL}/promotions`,
         {
           method: "POST",
 

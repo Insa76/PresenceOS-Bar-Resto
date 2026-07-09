@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import MenuItemCard from "../../components/client/MenuItemCard";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../../config/api";
 
 /* =========================
    Tipos
@@ -72,7 +73,7 @@ export default function MenuExperience() {
 
       const response =
         await fetch(
-          "http://localhost:3005/sessions",
+          `${API_URL}/sessions`,
           {
             method: "POST",
 
@@ -107,14 +108,14 @@ export default function MenuExperience() {
 
     Promise.all([
       fetch(
-        `http://localhost:3005/menu/${venueId}`
-      )
+  `${API_URL}/menu/${venueId}`
+)
         .then((res) => res.json())
         .then(setMenu),
 
       fetch(
-        `http://localhost:3005/context/${sessionId}`
-      )
+  `${API_URL}/context/${sessionId}`
+)
         .then((res) => res.json())
         .then(setContext),
     ]).finally(() =>
@@ -134,7 +135,7 @@ export default function MenuExperience() {
     if (!sessionId) return;
 
     await fetch(
-      "http://localhost:3005/interaction",
+      `${API_URL}/interaction`,
       {
         method: "POST",
         headers: {
@@ -163,7 +164,7 @@ export default function MenuExperience() {
   }
 
   // 👉 Otras acciones se ejecutan normal
-  await fetch("http://localhost:3005/interaction", {
+  await fetch(`${API_URL}/interaction`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -176,8 +177,8 @@ export default function MenuExperience() {
 
   // Refrescar contexto
   const res = await fetch(
-    `http://localhost:3005/context/${sessionId}`
-  );
+    `${API_URL}/context/${sessionId}`
+);
   const updatedContext = await res.json();
   setContext(updatedContext);
 };

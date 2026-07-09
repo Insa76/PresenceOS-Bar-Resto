@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { API_URL } from "../../config/api";
 
 /* =========================
    Tipos
@@ -31,8 +32,8 @@ export default function ManagerAnalytics() {
     if (!venueId) return;
 
     fetch(
-      `http://localhost:3005/analytics/menu/${venueId}?limit=10`
-    )
+  `${API_URL}/analytics/menu/${venueId}?limit=10`
+)
       .then((res) => res.json())
       .then((data: AnalyticsResponse) => {
         setItems(data.items);
@@ -50,7 +51,7 @@ export default function ManagerAnalytics() {
     isFeatured: boolean
   ) => {
     await fetch(
-      `http://localhost:3005/admin/menu/item/${itemId}/featured`,
+  `${API_URL}/admin/menu/item/${itemId}/featured`,
       {
         method: "POST",
         headers: {

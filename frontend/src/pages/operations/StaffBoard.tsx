@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import StaffZoneCard from "../../components/StaffZoneCard";
+import { API_URL } from "../../config/api";
 
 type Zone = {
   id: string;
@@ -23,8 +24,8 @@ export default function StaffBoard() {
   const fetchZones = async () => {
     try {
       const res = await fetch(
-        "http://localhost:3005/staff/zones"
-      );
+  `${API_URL}/staff/zones`
+);
       const data = await res.json();
       const now = Date.now();
 
@@ -66,7 +67,7 @@ setZones(enriched);
       setActing(true);
 
       await fetch(
-        `http://localhost:3005/zones/${zoneId}/action`,
+  `${API_URL}/zones/${zoneId}/action`,
         {
           method: "POST",
           headers: {
