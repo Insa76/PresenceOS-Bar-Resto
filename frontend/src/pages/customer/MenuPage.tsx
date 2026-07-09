@@ -139,18 +139,6 @@ async function addToOrder(
       return;
     }
 
-    if (!sessionId) {
-
-  alert(
-    "No existe una experiencia activa."
-  );
-
-  navigate("/tables");
-
-  return;
-
-}
-
     const order =
       await createOrder({
         venueId,
@@ -173,6 +161,22 @@ async function addToOrder(
           },
         ],
       });
+
+       if (sessionId) {
+  localStorage.setItem(
+    `order_${sessionId}`,
+    order.id
+  );
+}
+
+localStorage.setItem(
+  "currentOrderId",
+  order.id
+);
+
+navigate(
+  `/order/${order.id}`
+);
 
     if (sessionId) {
 
