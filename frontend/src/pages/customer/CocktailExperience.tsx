@@ -74,17 +74,18 @@ export default function CocktailExperience() {
 
   return (
     
-      <div className="max-w-5xl mx-auto mt-8">
+      <div className="max-w-5xl mx-auto px-4 md:px-6 mt-4 md:mt-8">
 
         <img
           src={heroImage}
           alt="Policastro"
           className="
             w-full
-            h-[320px]
+            h-52
+            md:h-[320px]
             object-cover
             rounded-3xl
-            mb-8
+            mb-6 md:mb-8
             shadow-2xl
           "
         />
@@ -95,7 +96,7 @@ export default function CocktailExperience() {
             border
             border-[#2A2F38]
             rounded-3xl
-            p-8
+            p-5 md:p-8
             text-white
           "
         >
@@ -106,7 +107,7 @@ export default function CocktailExperience() {
 
                 <h1
                   className="
-                    text-4xl
+                    text-3xl md:text-4xl
                     font-bold
                     mb-3
                   "
@@ -117,7 +118,7 @@ export default function CocktailExperience() {
                 <p
                   className="
                     text-gray-400
-                    text-lg
+                    text-base md:text-lg
                   "
                 >
                   Recomendaciones
@@ -184,12 +185,14 @@ export default function CocktailExperience() {
                       setStep(2);
                     }}
                     className="
-                      p-5
+                      p-4 md:p-5
                       rounded-2xl
                       bg-[#222833]
                       border
                       border-[#303846]
                       text-left
+                      text-base
+                      md:text-lg
                       hover:border-[#C9A86A]
                       hover:bg-[#252D39]
                       transition
@@ -267,12 +270,14 @@ export default function CocktailExperience() {
 
                     }}
                     className="
-                      p-5
+                      p-4 md:p-5
                       rounded-2xl
                       bg-[#222833]
                       border
                       border-[#303846]
                       text-left
+                      text-base
+                      md:text-lg
                       hover:border-[#C9A86A]
                       hover:bg-[#252D39]
                       transition
@@ -304,7 +309,7 @@ export default function CocktailExperience() {
                 className="
                   text-3xl
                   font-bold
-                  mb-8
+                  mb-6 md:mb-8
                 "
               >
                 Recomendados para vos
@@ -338,7 +343,7 @@ export default function CocktailExperience() {
                         alt={cocktail.name}
                         className="
                           w-full
-                          h-56
+                          h-48 md:h-56
                           object-cover
                         "
                       />
@@ -347,7 +352,7 @@ export default function CocktailExperience() {
 
                         <h3
                           className="
-                            text-2xl
+                            text-xl md:text-2xl
                             font-bold
                             mb-2
                           "

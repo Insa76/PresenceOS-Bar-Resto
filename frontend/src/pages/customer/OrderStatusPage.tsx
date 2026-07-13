@@ -191,14 +191,14 @@ export default function OrderStatusPage() {
   statusInfo.icon;
 
   return (
-    <div className="max-w-3xl mx-auto">
+    <div className="max-w-3xl mx-auto px-4 md:px-0">
       <div
         className="
             bg-[#181C22]
             border
             border-[#2A2F38]
             rounded-3xl
-            p-8
+            p-5 md:p-8
             text-white
           "
       >
@@ -211,7 +211,7 @@ export default function OrderStatusPage() {
               alt={order.items?.[0]?.name}
               className="
                 w-full
-                h-[320px]
+                h-56 md:h-[320px]
                 object-cover
                 rounded-3xl
                 mb-8
@@ -233,7 +233,7 @@ export default function OrderStatusPage() {
 
               <h1
                 className="
-                  text-5xl
+                  text-3xl md:text-5xl
                   font-bold
                   mb-3
                   "
@@ -252,6 +252,42 @@ export default function OrderStatusPage() {
             </div>
           </div>
         </div>
+
+        {/* SINCRONIZACIÓN AUTOMÁTICA */}
+
+<div
+  className="
+    flex
+    items-center
+    justify-center
+    gap-3
+    bg-[#1D232D]
+    border
+    border-[#2A2F38]
+    rounded-2xl
+    p-4
+    mb-6
+  "
+>
+
+  <Clock3
+    size={18}
+    className="
+      text-[#C9A86A]
+      animate-pulse
+    "
+  />
+
+  <span
+    className="
+      text-sm
+      text-gray-300
+    "
+  >
+    El estado del pedido se actualiza automáticamente.
+  </span>
+
+</div>
 
         {/* ESTADO VISUAL */}
 
@@ -324,7 +360,7 @@ export default function OrderStatusPage() {
         <div
           className="
           grid
-          grid-cols-3
+          grid grid-cols-1 sm:grid-cols-3 gap-4
           gap-4
           mb-10
         "

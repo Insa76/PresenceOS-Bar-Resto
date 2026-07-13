@@ -2,8 +2,10 @@ export function calculateStage(
   session: any
 ) {
 
-  // Experience cerrada
-  if (session.status === "CLOSED") {
+  // Experiencia finalizada
+  if (
+    session.status === "ENDED"
+  ) {
     return "CLOSED";
   }
 
@@ -17,17 +19,27 @@ export function calculateStage(
     return "REQUEST_BILL";
   }
 
-  // Hay algún pedido listo
+  // Pedido entregado
+  if (
+    session.orders.some(
+      (o: any) =>
+        o.status === "DELIVERED"
+    )
+  ) {
+    return "DINING";
+  }
+
+  // Pedido listo para entregar
   if (
     session.orders.some(
       (o: any) =>
         o.status === "READY"
     )
   ) {
-    return "DINING";
+    return "READY";
   }
 
-  // Hay algún pedido en preparación
+  // Pedido en preparación
   if (
     session.orders.some(
       (o: any) =>
@@ -37,14 +49,14 @@ export function calculateStage(
     return "PREPARING";
   }
 
-  // Ya hizo algún pedido
+  // Ya existe al menos un pedido
   if (
     session.orders.length > 0
   ) {
     return "ORDERING";
   }
 
-  // Todavía está explorando la carta
+  // El cliente aún explora la carta
   return "EXPLORING";
 
 }

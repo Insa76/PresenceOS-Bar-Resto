@@ -101,7 +101,7 @@ export default function TableSelector() {
         min-h-screen
         bg-[#11151B]
         text-white
-        p-10
+        p-4 md:p-10
       "
     >
 
@@ -128,7 +128,7 @@ export default function TableSelector() {
 
           <h1
             className="
-              text-5xl
+              text-3xl md:text-5xl
               font-bold
             "
           >
@@ -139,7 +139,7 @@ export default function TableSelector() {
             className="
               mt-4
               text-gray-400
-              text-lg
+              text-base md:text-lg
             "
           >
             Elegí una mesa para comenzar
@@ -151,6 +151,8 @@ export default function TableSelector() {
         <button
   onClick={handleReleaseTables}
   className="
+    w-full
+    md:w-auto
     px-5
     py-3
     rounded-xl
@@ -220,7 +222,7 @@ function TableCard({
         border
         border-[#2A2F38]
         rounded-3xl
-        p-8
+        p-5 md:p-8
         text-left
         hover:border-[#C9A86A]
         transition
@@ -231,8 +233,11 @@ function TableCard({
       <div
         className="
           flex
-          justify-between
-          items-center
+          flex-col
+          sm:flex-row
+          sm:justify-between
+          sm:items-center
+          gap-4
           mb-6
         "
       >
@@ -250,7 +255,7 @@ function TableCard({
 
           <div
             className="
-              text-3xl
+              text-2xl md:text-3xl
               font-bold
               text-white
             "
@@ -324,7 +329,7 @@ function TableCard({
         className="
           mt-6
           w-full
-          py-3
+          py-4
           rounded-xl
           bg-[#C9A86A]
           text-black
@@ -354,6 +359,8 @@ function InfoRow({
       className="
         flex
         justify-between
+        items-center
+        gap-3
         text-gray-300
       "
     >

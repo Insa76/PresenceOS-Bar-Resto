@@ -174,30 +174,6 @@ export async function updateOrderStatus(
 
       });
 
-      if (
-        status === "DELIVERED" &&
-        current.zoneId
-      ) {
-
-        await tx.zone.update({
-
-          where: {
-            id: current.zoneId,
-          },
-
-          data: {
-
-            status: "FREE",
-
-            statusAt:
-              new Date(),
-
-          },
-
-        });
-
-      }
-
       io.emit(
         "order:status",
         {

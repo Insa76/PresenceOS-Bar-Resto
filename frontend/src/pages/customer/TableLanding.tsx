@@ -139,17 +139,23 @@ export default function TableLanding() {
 
   return (
     <div className="min-h-screen bg-[#11151B] text-white">
-      <div className="max-w-4xl mx-auto px-6 py-10">
+      <div className="max-w-4xl
+    mx-auto
+    px-4
+    md:px-6
+    py-6
+    md:py-10">
         <img
           src={heroImage}
           alt="Policastro"
           className="
           w-full
-          h-[320px]
-          object-cover
-          rounded-3xl
-          mb-8
-          shadow-2xl
+h-56
+md:h-[320px]
+object-cover
+rounded-3xl
+mb-8
+shadow-2xl
         "
         />
         <div className="mb-10 text-center">
@@ -205,24 +211,26 @@ export default function TableLanding() {
             </div>
           )}
 
-          <h1 className="text-5xl font-bold mb-3">
+          <h1 className="text-3xl md:text-5xl font-bold mb-3">
             {zone?.name ?? "Bienvenido"}
           </h1>
 
           <div
             className="
             inline-flex
-            items-center
-            gap-2
-            px-4
-            py-2
-            rounded-full
-            bg-[#1B2028]
-            border
-            border-[#2A2F38]
-            text-sm
-            text-[#C9A86A]
-            mt-2
+flex-wrap
+justify-center
+items-center
+gap-2
+px-4
+py-2
+rounded-full
+bg-[#1B2028]
+border
+border-[#2A2F38]
+text-sm
+text-[#C9A86A]
+mt-2
           "
           >
             Experience Powered by PresenceOS
@@ -231,7 +239,8 @@ export default function TableLanding() {
           <p
             className="
             text-gray-400
-            text-xl
+            text-base
+            md:text-xl
             max-w-2xl
             mx-auto
           "
@@ -242,79 +251,89 @@ export default function TableLanding() {
 
           <div className="mt-8 mb-10">
 
-  {!hasSession ? (
+ {!hasSession ? (
 
-    <button
-      onClick={startExperience}
-      className="
-        w-full
-        py-5
-        rounded-3xl
-        bg-[#C9A86A]
-        text-black
-        font-bold
-        text-xl
-        hover:opacity-90
-        transition
-      "
-    >
-      <div
+  <button
+  onClick={startExperience}
   className="
-    flex
-    items-center
-    justify-center
-    gap-3
+    w-full
+    py-4
+    rounded-3xl
+    bg-[#C9A86A]
+    text-black
+    font-bold
+    text-lg
+    hover:opacity-90
+    transition
   "
 >
+  <div
+    className="
+      flex
+      items-center
+      justify-center
+      gap-3
+    "
+  >
+    <GlassWater size={22} />
 
-  <GlassWater
-    size={22}
-  />
+    <span>
+      Comenzar experiencia
+    </span>
+  </div>
+</button>
 
-  <span>
-    Comenzar experiencia
-  </span>
+) : (
 
-</div>
-    </button>
-
-  ) : (
+  <div
+    className="
+      rounded-3xl
+      border
+      border-green-500/30
+      bg-green-500/10
+      p-6
+      text-center
+    "
+  >
 
     <div
       className="
-        w-full
-        py-5
-        rounded-3xl
-        bg-green-500/10
-        border
-        border-green-500/30
-        text-center
+        flex
+        items-center
+        justify-center
+        gap-3
         text-green-400
-        font-bold
         text-xl
+        font-bold
       "
     >
-      <div
-  className="
-    flex
-    items-center
-    justify-center
-    gap-3
-  "
->
-
-  <CheckCircle2
-    size={24}
-  />
-
-  <span>
-    Experiencia iniciada
-  </span>
-
-</div>
+      <CheckCircle2 size={24}/>
+      Experiencia iniciada
     </div>
 
-  )}
+    <p className="mt-3 text-gray-300">
+      Ya podés explorar la carta, descubrir cocktails
+      y seguir tu pedido en tiempo real.
+    </p>
+
+    <button
+      onClick={() => navigate("/menu")}
+      className="
+        mt-6
+        w-full
+        py-4
+        rounded-2xl
+        bg-[#C9A86A]
+        text-black
+        font-bold
+      "
+    >
+      Explorar la carta →
+    </button>
+
+  </div>
+
+)}
 
 </div>
         </div>
