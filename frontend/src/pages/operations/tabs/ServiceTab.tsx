@@ -156,10 +156,12 @@ export default function ServiceTab() {
 
     <div
       className="
-        grid
-        lg:grid-cols-2
-        gap-8
-      "
+      grid
+      grid-cols-1
+      xl:grid-cols-2
+      gap-6
+      xl:gap-8
+    "
     >
 
       {/* PEDIDOS LISTOS */}
@@ -172,9 +174,11 @@ export default function ServiceTab() {
     items-center
     gap-3
     text-white
-    text-2xl
+    text-xl
+    md:text-2xl
     font-bold
-    mb-6
+    mb-4
+    md:mb-6
   "
 >
 
@@ -195,7 +199,8 @@ export default function ServiceTab() {
             className="
               bg-[#181C22]
               rounded-3xl
-              p-6
+              p-4
+              md:p-6
               text-gray-400
             "
           >
@@ -241,7 +246,8 @@ export default function ServiceTab() {
 
                   <div
                     className="
-                      text-2xl
+                      text-xl
+                      md:text-2xl
                       font-bold
                     "
                   >
@@ -269,7 +275,8 @@ export default function ServiceTab() {
               <div
                 className="
                   space-y-2
-                  mb-6
+                  mb-4
+                  md:mb-6
                 "
               >
 
@@ -323,6 +330,7 @@ export default function ServiceTab() {
                 className="
                   w-full
                   py-3
+                  md:py-4
                   rounded-xl
                   bg-green-500
                   text-black
@@ -364,9 +372,11 @@ export default function ServiceTab() {
     items-center
     gap-3
     text-white
-    text-2xl
+    text-xl
+    md:text-2xl
     font-bold
-    mb-6
+    mb-4
+    md:mb-6
   "
 >
 
@@ -387,7 +397,8 @@ export default function ServiceTab() {
             className="
               bg-[#181C22]
               rounded-3xl
-              p-6
+              p-4
+              md:p-6
               text-gray-400
                "
             >
@@ -404,7 +415,8 @@ export default function ServiceTab() {
               className="
                 bg-[#181C22]
                 rounded-3xl
-                p-6
+                p-4
+                md:p-6
                 mb-5
                 border
                 border-[#2A2F38]
@@ -425,7 +437,8 @@ export default function ServiceTab() {
                 className="
                   mt-3
                   text-[#C9A86A]
-                  text-3xl
+                  text-2xl
+                  md:text-3xl
                   font-bold
                 "
               >
@@ -444,9 +457,11 @@ export default function ServiceTab() {
     )
   }
   className="
-    mt-6
+    mt-4
+    md:mt-6
     w-full
     py-3
+    md:py-4
     rounded-xl
     bg-[#C9A86A]
     text-black

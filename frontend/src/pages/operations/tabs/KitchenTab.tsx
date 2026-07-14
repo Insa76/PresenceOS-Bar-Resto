@@ -72,26 +72,28 @@ export default function KitchenTab() {
   return (
     <div
       className="
-        min-h-screen
-        bg-[#11151B]
-        p-6
-      "
+    py-4
+    md:py-6
+  "
     >
       {!audioEnabled && (
         <button
           onClick={() => setAudioEnabled(true)}
           className="
-      fixed
-      top-6
-      right-6
-      bg-[#C9A86A]
-      text-black
-      px-4
-      py-2
-      rounded-xl
-      font-semibold
-      z-50
-    "
+fixed
+bottom-4
+right-4
+lg:top-6
+lg:right-6
+lg:bottom-auto
+bg-[#C9A86A]
+text-black
+px-4
+py-2
+rounded-xl
+font-semibold
+z-50
+"
         >
           <div className="flex items-center gap-2">
 
@@ -119,7 +121,8 @@ export default function KitchenTab() {
 
         <h1
           className="
-            text-5xl
+            text-3xl
+            md:text-5xl
             font-bold
             text-white
             mb-2
@@ -130,6 +133,8 @@ export default function KitchenTab() {
 
         <p
           className="
+            text-sm
+            md:text-base
             text-gray-400
           "
         >
@@ -140,8 +145,10 @@ export default function KitchenTab() {
       <div
         className="
     grid
-    md:grid-cols-4
-    gap-6
+    grid-cols-2
+    lg:grid-cols-4
+    gap-4
+    md:gap-6
     mb-8
   "
       >
@@ -243,7 +250,8 @@ export default function KitchenTab() {
       <div
         className="
           grid
-          lg:grid-cols-3
+          grid-cols-1
+          xl:grid-cols-3
           gap-6
         "
       >

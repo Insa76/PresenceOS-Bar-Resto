@@ -212,7 +212,9 @@ const topCocktail =
 
       <div
   className="
-    flex
+    grid
+    grid-cols-2
+    lg:flex
     gap-3
     mb-8
   "
@@ -221,10 +223,15 @@ const topCocktail =
   <button
     onClick={() => setTab("live")}
     className={`
-      px-5
+      w-full
+      lg:w-auto
+      px-4
       py-3
       rounded-2xl
+      text-sm
+      md:text-base
       transition
+
       ${
         tab === "live"
           ? "bg-[#C9A86A] text-black"
@@ -238,10 +245,15 @@ const topCocktail =
   <button
     onClick={() => setTab("kitchen")}
     className={`
-      px-5
+      w-full
+      lg:w-auto
+      px-4
       py-3
       rounded-2xl
+      text-sm
+      md:text-base
       transition
+
       ${
         tab === "kitchen"
           ? "bg-[#C9A86A] text-black"
@@ -255,10 +267,15 @@ const topCocktail =
   <button
     onClick={() => setTab("service")}
     className={`
-      px-5
+      w-full
+      lg:w-auto
+      px-4
       py-3
       rounded-2xl
+      text-sm
+      md:text-base
       transition
+
       ${
         tab === "service"
           ? "bg-[#C9A86A] text-black"
@@ -272,15 +289,19 @@ const topCocktail =
   <Link
     to="/display"
     className="
-      ml-auto
-      px-5
+      w-full
+      lg:ml-auto
+      lg:w-auto
+      px-4
       py-3
       rounded-2xl
       bg-[#181C22]
       border
       border-[#2A2F38]
       text-white
+      text-center
       hover:border-[#C9A86A]
+      transition
     "
   >
     DISPLAY

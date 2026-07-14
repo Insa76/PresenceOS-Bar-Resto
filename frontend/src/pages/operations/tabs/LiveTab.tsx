@@ -125,11 +125,10 @@ const experiences =
 
     <div
       className="
-        min-h-screen
-        bg-[#11151B]
-        text-white
-        p-8
-      "
+    text-white
+    py-4
+    md:py-6
+  "
     >
 
       <div className="max-w-7xl mx-auto">
@@ -154,7 +153,8 @@ const experiences =
 
           <h1
             className="
-              text-5xl
+              text-3xl
+              md:text-5xl
               font-bold
               mb-4
             "
@@ -182,13 +182,13 @@ const experiences =
         />
 
         <div
-          className="
-            grid
-            md:grid-cols-2
-            xl:grid-cols-3
-            gap-6
-            mt-10
-          "
+           className="
+    grid
+    md:grid-cols-2
+    xl:grid-cols-3
+    gap-6
+    mt-10
+  "
         >
 
           {experiences.map(
@@ -311,9 +311,10 @@ function SummaryCards({
     <div
       className="
         grid
-        md:grid-cols-3
+        grid-cols-2
         xl:grid-cols-5
-        gap-5
+        gap-4
+        md:gap-5
       "
     >
 
@@ -426,7 +427,8 @@ switch (
       hover:shadow-2xl
       transition-all
       duration-300
-      p-3
+      p-4
+      md:p-5
     `}
   >
 
@@ -437,12 +439,15 @@ switch (
 />
 
       <div
-        className="
-          flex
-          justify-between
-          items-center
-          mb-5
-        "
+         className="
+    flex
+    flex-col
+    md:flex-row
+    md:items-center
+    justify-between
+    gap-4
+    mb-5
+  "
       >
 
         <div>
@@ -484,7 +489,8 @@ switch (
       <div
   className="
     grid
-    grid-cols-4
+    grid-cols-2
+    md:grid-cols-4
     gap-4
     mt-6
     mb-6
@@ -622,7 +628,8 @@ function Metric({
       className="
         bg-[#20252D]
         rounded-2xl
-        py-4
+        py-3
+        md:py-4
         flex
         flex-col
         items-center
@@ -779,7 +786,8 @@ function RestaurantStatus({
       className={`
         mb-8
         rounded-3xl
-        p-6
+        p-4
+        md:p-6
         border
 
         ${
@@ -1029,11 +1037,14 @@ function AttentionPanel({
 
           <div
             key={e.id}
-            className="
-              flex
-              justify-between
-              items-center
-            "
+             className="
+    flex
+    flex-col
+    md:flex-row
+    md:items-center
+    justify-between
+    gap-3
+  "
           >
 
             <div>
