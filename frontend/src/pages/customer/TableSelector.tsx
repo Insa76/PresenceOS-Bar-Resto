@@ -123,7 +123,7 @@ export default function TableSelector() {
               mb-3
             "
           >
-            Policastro
+            Bar&Restó
           </div>
 
           <h1

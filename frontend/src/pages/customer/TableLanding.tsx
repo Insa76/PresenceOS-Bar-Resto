@@ -147,7 +147,7 @@ export default function TableLanding() {
     md:py-10">
         <img
           src={heroImage}
-          alt="Policastro"
+          alt="Bar&Restó"
           className="
           w-full
 h-56
@@ -160,7 +160,7 @@ shadow-2xl
         />
         <div className="mb-10 text-center">
           <div className="text-[#C9A86A] uppercase tracking-[0.3em] text-sm mb-4">
-            Policastro
+            Bar&Restó
           </div>
 
           {activeActions.length > 0 && (

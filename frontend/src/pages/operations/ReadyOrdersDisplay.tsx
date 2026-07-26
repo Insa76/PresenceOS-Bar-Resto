@@ -136,7 +136,7 @@ export default function ReadyOrdersDisplay() {
           mb-4
         "
       >
-        Policastro
+        Bar&Restó
       </div>
 
       <h1

@@ -187,7 +187,7 @@ const topCocktail =
             mb-3
           "
         >
-          Policastro
+          Bar&Restó
         </div>
 
         <h1

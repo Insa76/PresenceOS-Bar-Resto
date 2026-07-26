@@ -26,7 +26,7 @@ export default function SignaturePage() {
               mb-3
             "
           >
-            Selección Policastro
+            Selección Bar&Restó
           </div>
 
           <h1
