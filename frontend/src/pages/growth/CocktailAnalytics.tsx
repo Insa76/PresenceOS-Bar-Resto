@@ -146,7 +146,7 @@ export default function CocktailAnalytics() {
               "
             >
               Inteligencia comercial
-              para Policastro.
+              para Bar&Restó.
             </p>
           </div>
 

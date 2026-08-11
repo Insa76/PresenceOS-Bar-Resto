@@ -92,7 +92,7 @@ export default function AppShell() {
                 leading-none
               "
             >
-              PresenceOS
+              ORBIT
             </span>
 
             <span

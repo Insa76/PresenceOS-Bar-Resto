@@ -54,7 +54,7 @@ export default function ExperienceBoard() {
             mb-3
           "
         >
-          PresenceOS
+          ORBIT
         </div>
 
         <h1

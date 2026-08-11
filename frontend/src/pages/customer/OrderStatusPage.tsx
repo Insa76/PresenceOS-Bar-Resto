@@ -228,7 +228,7 @@ export default function OrderStatusPage() {
                   mb-3
                   "
               >
-                Policastro
+                Bar&Restó
               </div>
 
               <h1
@@ -526,21 +526,26 @@ export default function OrderStatusPage() {
               </p>
 
               <button
-                onClick={handleRequestBill}
-                className="
-                w-full
-                py-4
-                rounded-2xl
-                bg-[#C9A86A]
-                text-black
-                font-bold
-                hover:opacity-90
-                transition
-              "
-              >
-                <CreditCard size={18} />
-                Solicitar cuenta
-              </button>
+  onClick={handleRequestBill}
+  className="
+    w-full
+    py-4
+    rounded-2xl
+    bg-[#C9A86A]
+    text-black
+    font-bold
+    hover:opacity-90
+    transition
+
+    flex
+    items-center
+    justify-center
+    gap-3
+  "
+>
+  <CreditCard size={20} />
+  <span>Solicitar cuenta</span>
+</button>
             </div>
           )}
 

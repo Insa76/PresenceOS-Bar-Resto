@@ -58,6 +58,7 @@ const server =
   createServer(app);
 
 const allowedOrigins = [
+  "http://localhost:5173",
   "http://localhost:5174",
   "https://presence-os-bar-resto.vercel.app",
 ];  

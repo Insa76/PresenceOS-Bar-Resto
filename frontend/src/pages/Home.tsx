@@ -50,7 +50,7 @@ export default function Home() {
               mb-6
             "
           >
-            PresenceOS
+           ORBIT
           </div>
 
           <h1

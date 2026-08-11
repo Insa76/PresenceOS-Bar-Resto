@@ -122,7 +122,7 @@ export default function GrowthCenter() {
             mb-3
           "
         >
-          PresenceOS
+          ORBIT
         </div>
 
         <h1

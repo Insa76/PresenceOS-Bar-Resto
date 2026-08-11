@@ -100,7 +100,7 @@ export default function PresenceCopilot() {
             mb-3
           "
         >
-          PresenceOS
+          ORBIT
         </div>
 
         <h1

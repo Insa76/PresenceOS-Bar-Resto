@@ -22,7 +22,7 @@ export default function OperationsPage() {
             text-sm
           "
         >
-          PresenceOS
+          ORBIT
         </div>
 
         <h1
